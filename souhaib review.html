@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بُوصلة الأعمال | مقياس تقييم نجاح المشاريع</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #1250e0;
+            --primary-light: #e51010;
+            --accent: #ffffff;
+            --accent-hover: #0dfd1d;
+            --success: #ff8400;
+            --warning: #a600ff;
+            --danger: #ef4444;
+            --bg-main: #e6eaef;
+            --card-bg: #edece9;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.2rem 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        main {
+            flex: 1;
+            max-width: 900px;
+            width: 100%;
+            margin: 2.5rem auto;
+            padding: 0 1.2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #fef3c7;
+            color: #b45309;
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+            text-align: right;
+        }
+
+        .feature-item {
+            background: var(--bg-main);
+            padding: 1.2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            font-size: 1.05rem;
+        }
+
+        .feature-item p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .progress-container {
+            margin-bottom: 2rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .question-title {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .option-card {
+            padding: 1.1rem 1.3rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+        }
+
+        .option-card:hover {
+            border-color: var(--accent);
+            background: #fffbeb;
+        }
+
+        .option-card.selected {
+            border-color: var(--primary);
+            background: #f1f5f9;
+            font-weight: 700;
+        }
+
+        .option-radio {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .option-card.selected .option-radio {
+            border-color: var(--primary);
+        }
+
+        .option-card.selected .option-radio::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .score-circle-wrapper {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 1.5rem auto;
+        }
+
+        .score-circle-wrapper svg {
+            width: 180px;
+            height: 180px;
+            transform: rotate(-90deg);
+        }
+
+        .score-circle-bg {
+            fill: none;
+            stroke: #e2e8f0;
+            stroke-width: 14;
+        }
+
+        .score-circle-progress {
+            fill: none;
+            stroke: var(--success);
+            stroke-width: 14;
+            stroke-linecap: round;
+            stroke-dasharray: 440;
+            stroke-dashoffset: 440;
+            transition: stroke-dashoffset 1.2s ease-out, stroke 0.5s;
+        }
+
+        .score-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .score-number {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .verdict-box {
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .verdict-high {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+        }
+
+        .verdict-medium {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+        }
+
+        .verdict-low {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+
+        .verdict-box h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pillars-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .pillar-item {
+            margin-bottom: 1.1rem;
+        }
+
+        .pillar-info {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+        }
+
+        .pillar-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .pillar-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 1s ease;
+        }
+
+        .sw-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .sw-card {
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .sw-card.strengths {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+        }
+
+        .sw-card.weaknesses {
+            background: #fef2f2;
+            border-color: #fecaca;
+        }
+
+        .sw-card h4 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .sw-card ul {
+            padding-right: 1.2rem;
+        }
+
+        .sw-card li {
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+        }
+
+        .recommendations-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .rec-item {
+            background: var(--bg-main);
+            padding: 1.2rem;
+            border-radius: 10px;
+            border-right: 4px solid var(--accent);
+        }
+
+        .rec-item strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .actions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        @media print {
+            header, .actions-bar, footer {
+                display: none !important;
+            }
+            body {
+                background: white;
+            }
+            .card {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.8rem; }
+            .card { padding: 1.5rem; }
+            .btn { width: 100%; }
+            .nav-buttons { flex-direction: column-reverse; gap: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">🧭 بُوصلة <span>الأعمال</span></div>
+            <div style="font-size: 0.9rem; color: #cbd5e1;">مقياس الجاهزية والنجاح</div>
+        </div>
+    </header>
+
+    <main>
+        <section id="welcome-screen" class="card hero">
+            <span class="badge">أداة تقييم استراتيجية لرواد الأعمال</span>
+            <h1>هل سينجح مشروعك التجاري في السوق؟</h1>
+            <p>اكتشف نقاط القوة، الثغرات الخفية، ونسبة نجاح مشروعك بناءً على 5 معايير عالمية لتقييم الشركات الناشئة والأعمال التجارية في أقل من دقيقتين.</p>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h4>📊 تقييم علمي شامل</h4>
+                    <p>يقيس الفكرة، السوق، السيولة، الفريق، والتسويق.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>⚠️ كشف المخاطر مبكراً</h4>
+                    <p>يحدد نقاط الضعف قبل استثمار أموالك ووقتك.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🚀 خارطة طريق عملية</h4>
+                    <p>توصيات مخصصة لرفع احتمالية نجاح مشروعك.</p>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="showSetupScreen()">ابدأ التقييم الآن مجاناً ←</button>
+        </section>
+
+        <section id="setup-screen" class="card hidden">
+            <h2 class="question-title">أخبرنا قليلاً عن مشروعك</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">ستساعدنا هذه المعلومات في تخصيص التقرير النهائي باسم مشروعك.</p>
+
+            <div class="form-group">
+                <label for="project-name">اسم المشروع أو الشركة (أو اسم مقترح)</label>
+                <input type="text" id="project-name" class="form-control" placeholder="مثال: متجر سحابة، تطبيق توصيل، مكتب استشارات...">
+            </div>
+
+            <div class="form-group">
+                <label for="project-sector">قطاع المشروع</label>
+                <select id="project-sector" class="form-control">
+                    <option value="التجارة الإلكترونية والتجزئة">التجارة الإلكترونية والتجزئة</option>
+                    <option value="التقنية والبرمجيات (SaaS / تطبيقات)">التقنية والبرمجيات (SaaS / تطبيقات)</option>
+                    <option value="المطاعم والمقاهي والأغذية">المطاعم والمقاهي والأغذية</option>
+                    <option value="الخدمات المهنية والاستشارات">الخدمات المهنية والاستشارات</option>
+                    <option value="الصناعة والإنتاج">الصناعة والإنتاج</option>
+                    <option value="أخرى">قطاع آخر</option>
+                </select>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-outline" onclick="goHome()">رجوع</button>
+                <button class="btn btn-primary" onclick="startQuiz()">الانتقال للأسئلة ←</button>
+            </div>
+        </section>
+
+        <section id="quiz-screen" class="card hidden">
+            <div class="progress-container">
+                <div class="progress-header">
+                    <span id="question-counter">السؤال 1 من 8</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div id="progress-fill" class="progress-bar-fill"></div>
+                </div>
+            </div>
+
+            <span id="q-category" class="category-tag">المحور</span>
+            <h2 id="q-text" class="question-title">نص السؤال يظهر هنا</h2>
+
+            <div id="options-container" class="options-list"></div>
+
+            <div class="nav-buttons">
+                <button id="prev-btn" class="btn btn-outline" onclick="prevQuestion()">السابق</button>
+                <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()">التالي ←</button>
+            </div>
+        </section>
+
+        <section id="results-screen" class="card hidden">
+            <div class="results-header">
+                <span class="badge" id="res-sector-badge">قطاع المشروع</span>
+                <h2 style="font-size: 1.8rem; color: var(--primary);">تقرير جاهزية مشروع: <span id="res-project-name" style="color: var(--accent-hover);"></span></h2>
+
+                <div class="score-circle-wrapper">
+                    <svg>
+                        <circle class="score-circle-bg" cx="90" cy="90" r="70"></circle>
+                        <circle id="score-ring" class="score-circle-progress" cx="90" cy="90" r="70"></circle>
+                    </svg>
+                    <div class="score-value">
+                        <div id="final-score" class="score-number">0%</div>
+                        <div class="score-label">مؤشر النجاح</div>
+                    </div>
+                </div>
+
+                <div id="verdict-box" class="verdict-box">
+                    <h3 id="verdict-title">عنوان النتيجة</h3>
+                    <p id="verdict-desc">وصف النتيجة التفصيلي</p>
+                </div>
+            </div>
+
+            <div class="pillars-section">
+                <h3 class="section-title">📊 التحليل التفصيلي لمحاور المشروع</h3>
+                <div id="pillars-container"></div>
+            </div>
+
+            <div class="sw-grid">
+                <div class="sw-card strengths">
+                    <h4 style="color: #065f46;">✅ أبرز نقاط القوة لديك</h4>
+                    <ul id="strengths-list"></ul>
+                </div>
+                <div class="sw-card weaknesses">
+                    <h4 style="color: #991b1b;">⚠️ مخاطر وثغرات تحتاج لمعالجة</h4>
+                    <ul id="weaknesses-list"></ul>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="section-title">💡 خطوات عملية لزيادة فرص نجاحك</h3>
+                <div id="recommendations-container" class="recommendations-list"></div>
+            </div>
+
+            <div class="actions-bar">
+                <button class="btn btn-primary" onclick="window.print()">🖨️ طباعة / حفظ التقرير PDF</button>
+                <button class="btn btn-secondary" onclick="copySummary()">📋 نسخ ملخص النتيجة</button>
+                <button class="btn btn-outline" onclick="restartQuiz()">🔄 إعادة التقييم</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        تم تطوير أداة "بُوصلة الأعمال" لمساعدة رواد الأعمال على اتخاذ قرارات مبنية على أسس استراتيجية.
+    </footer>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                pillar: "الفكرة وحل المشكلة",
+                text: "ما مدى وضوح المشكلة التي يحلها مشروعك للعملاء المستهدفين؟",
+                options: [
+                    { text: "مجرد فكرة أعجبتني وأتوقع أن يحبها الناس", score: 1, strength: null, weakness: "الاعتماد على التوقعات الشخصية دون التحقق من وجود مشكلة حقيقية في السوق.", rec: "تحدث مع 15-20 عميلاً محتملاً قبل إطلاق المشروع للتأكد من أنهم يعانون فعلاً من المشكلة ومستعدون للدفع لحلها." },
+                    { text: "تحل مشكلة موجودة لكن توجد بدائل كثيرة تؤدي نفس الغرض", score: 2, strength: null, weakness: "ضعف الميزة التنافسية الواضحة وسط وجود بدائل تقليدية.", rec: "حدد ميزة تنافسية واحدة تجعلك أسرع، أرخص، أو أعلى جودة بشكل ملحوظ من البدائل الحالية." },
+                    { text: "تحل مشكلة ملحة ومكلفة للعميل وتقدم قيمة مضافة واضحة", score: 3, strength: "المشروع يستهدف مشكلة حقيقية وملحة تخلق طلباً طبيعياً.", weakness: null, rec: null }
+                ]
+            },
+            {
+                id: 2,
+                pillar: "الفكرة وحل المشكلة",
+                text: "هل قمت باختبار المنتج أو الخدمة بشكل مصغر (MVP) مع عملاء حقيقيين؟",
+                options: [
+                    { text: "لا، لم أبدأ بعد وأخطط لبناء المشروع كاملاً أولاً", score: 1, strength: null, weakness: "المخاطرة ببناء منتج كامل قد لا يريده السوق (إهدار الوقت والمال).", rec: "أطلق نسخة أولية مبسطة (MVP) بأقل تكلفة ممكنة لاختبار ردة فعل السوق قبل التوسع." },
+                    { text: "عرضت الفكرة على الأصدقاء والعائلة وأثنوا عليها", score: 2, strength: null, weakness: "مجاملة الأصدقاء والعائلة ليست مقياساً حقيقياً لنجاح المشروع تجارياً.", rec: "اعرض المنتج على غرباء تماماً واطلب منهم الشراء الفعلي؛ المال هو الاختبار الحقيقي الوحيد." },
+                    { text: "نعم، لدي عملاء تجريبيون أو مبيعات أولية وتقييمات إيجابية", score: 3, strength: "وجود إثبات مبدئي للسوق (Market Validation) وتفاعل حقيقي من العملاء.", weakness: null, rec: null }
+                ]
+            },
+            {
+                id: 3,
+                pillar: "السوق والمنافسة",
+                text: "كيف تقيّم حجم السوق المستهدف ووضع المنافسين فيه؟",
+                options: [
+                    { text: "لا أعرف حجم السوق بدقة ولم أدرس المنافسين بعد", score: 1, strength: null, weakness: "غياب دراسة السوق والمنافسين يعرضك لمفاجآت سعرية وتسويقية.", rec: "حلل أكبر 3 منافسين في مجالك: ما أسعارهم؟ وما هي شكاوى عملائهم التي يمكنك حلها؟" },
+                    { text: "سوق مزدحم جداً بمنافسين كبار يسيطرون على الأسعار", score: 2, strength: null, weakness: "المنافسة السعرية الشرسة قد تلتهم هوامش ربحك في البداية.", rec: "تخصص في شريحة صغيرة محددة (Niche Market) يتجاهلها المنافسون الكبار." },
+                    { text: "سوق نامٍ وفيه فجوة واضحة يمكنني التميز فيها", score: 3, strength: "استهداف سوق واعد مع تمركز ذكي يبتعد عن حروب الأسعار.", weakness: null, rec: null }
+                ]
+            },
+            {
+                id: 4,
+                pillar: "نموذج الربح والسيولة",
+                text: "ما مدى وضوح نموذج الربح (كيف سيجني المشروع المال)؟",
+                options: [
+                    { text: "سأجمع المستخدمين أولاً ثم أفكر في طريقة الربح لاحقاً", score: 1, strength: null, weakness: "تأجيل نموذج الربح يؤدي غالباً لنفاد السيولة قبل تحقيق الاستدامة.", rec: "حدد مصدر دخل واضح ومباشر من اليوم الأول (بيع مباشر، اشتراكات، أو عمولات)." },
+                    { text: "نموذج الربح واضح لكن هامش الربح ضئيل جداً", score: 2, strength: null, weakness: "هوامش الربح الضئيلة تجعل المشروع هشاً أمام أي مصاريف طارئة أو ارتفاع في تكلفة الإعلانات.", rec: "راجع هيكل التكاليف أو أضف خدمات مكملة عالية الربحية لرفع متوسط قيمة سلة العميل." },
+                    { text: "نموذج ربح مجرب بهامش ربح صحي وتدفق نقدي متوقع", score: 3, strength: "نموذج مالي متين بهامش ربح يسمح بالنمو وإعادة الاستثمار.", weakness: null, rec: null }
+                ]
+            },
+            {
+                id: 5,
+                pillar: "نموذج الربح والسيولة",
+                text: "كم شهراً يمكن لمشروعك الاستمرار مالياً في حال تأخر الأرباح؟",
+                options: [
+                    { text: "أقل من شهرين (أعتمد على تحقيق أرباح فورية منذ الأسبوع الأول)", score: 1, strength: null, weakness: "نقص السيولة الاحتياطية (Runway) هو السبب الأول لإغلاق المشاريع الناشئة.", rec: "لا تستثمر كامل مدخراتك في التأسيس؛ احتفظ بسيولة تشغيلية تكفي 6 أشهر على الأقل." },
+                    { text: "من 3 إلى 6 أشهر من التمويل الذاتي أو الاستثمار", score: 2, strength: "وجود فترة أمان مالية معقولة لتجاوز مرحلة التأسيس.", weakness: null, rec: "راقب المصروفات الشهرية الثابتة بدقة لتمديد فترة الأمان لأطول وقت ممكن." },
+                    { text: "أكثر من 6 أشهر مع وجود خطة مالية للطوارئ", score: 3, strength: "ملاءة مالية قوية تمنح المشروع نفساً طويلاً للمناورة والتطوير.", weakness: null, rec: null }
+                ]
+            },
+            {
+                id: 6,
+                pillar: "التسويق واكتساب العملاء",
+                text: "كيف ستصل إلى عملائك الأوائل وتقنعهم بالشراء؟",
+                options: [
+                    { text: "سأنشئ حسابات تواصل اجتماعي وأنتظر أن يكتشفني الناس", score: 1, strength: null, weakness: "الاعتماد على الانتشار العشوائي بدون خطة استحواذ يؤدي لبطء شديد في المبيعات.", rec: "ابنِ خطة تسويق واضحة تجمع بين الإعلانات الممولة المستهدفة والتواصل المباشر مع العملاء." },
+                    { text: "سأعتمد كلياً على الإعلانات الممولة فقط", score: 2, strength: null, weakness: "الاعتماد على مصدر زيارات واحد يجعل تكلفة الاستحواذ مرتفعة ومهددة بتغير خوارزميات المنصات.", rec: "نوّع قنوات التسويق (تسويق بالمحتوى، شراكات، إحالات العملاء) لتقليل تكلفة الاستحواذ." },
+                    { text: "لدي خطة تسويق متعددة القنوات وقاعدة عملاء مهتمين بالفعل", score: 3, strength: "وجود استراتيجية واضحة ومستدامة لجذب العملاء بتكلفة مدروسة.", weakness: null, rec: null }
+                ]
+            },
+            {
+                id: 7,
+                pillar: "الفريق والتنفيذ",
+                text: "هل يمتلك الفريق المؤسس (أو أنت) المهارات اللازمة لتشغيل المشروع؟",
+                options: [
+                    { text: "أفتقر للخبرة في هذا المجال وسأعتمد على التوظيف لكل شيء", score: 1, strength: null, weakness: "غياب الخبرة التشغيلية لدى المؤسس يرفع التكاليف ويزيد صعوبة الإشراف.", rec: "ابحث عن شريك مؤسس يمتلك الخبرة الفنية/التشغيلية التي تنقصك بدلاً من استنزاف السيولة في الرواتب." },
+                    { text: "لدي خبرة فنية ممتازة في المنتج لكن تنقصني الخبرة في البيع والإدارة", score: 2, strength: "إتقان جودة المنتج والجانب الفني للمشروع.", weakness: "ضعف الجانب البيعي والإداري قد يعيق تحويل المنتج الجيد إلى شركة مربحة.", rec: "خصص 50% من وقتك لتعلم المبيعات والتسويق أو استعن بمستشار تجاري في البداية." },
+                    { text: "فريق متكامل يجمع بين الخبرة الفنية، المبيعات، والإدارة المالية", score: 3, strength: "تكامل مهارات الفريق وقدرته العالية على التنفيذ السريع.", weakness: null, rec: null }
+                ]
+            },
+            {
+                id: 8,
+                pillar: "الفريق والتنفيذ",
+                text: "ما مدى التزامك وتفرغك لإدارة هذا المشروع؟",
+                options: [
+                    { text: "أعمل عليه في أوقات الفراغ فقط وبدون جدول زمني محدد", score: 1, strength: null, weakness: "إدارة المشروع كـ 'هواية جانبية' تعطي نتائج متواضعة وتبطئ النمو.", rec: "حدد ساعات عمل يومية ثابتة وأهدافاً أسبوعية ملزمة حتى لو كنت تعمل بجانب وظيفتك." },
+                    { text: "مشروع جانبي لكن بساعات عمل منتظمة وأهداف واضحة", score: 2, strength: "انضباط جيد في إدارة الوقت مع الحفاظ على مصدر دخل آمن.", weakness: null, rec: "ضع معياراً واضحاً (مثل الوصول لدخل شهري معين) يحدد متى ستنتقل للتفرغ الكامل." },
+                    { text: "متفرغ بالكامل للمشروع ومستعد لمواجهة تحدياته", score: 3, strength: "التزام وتفرغ كامل يسرّع من وتيرة الإنجاز واتخاذ القرارات.", weakness: null, rec: null }
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let projectName = "";
+        let projectSector = "";
+
+        function hideAllScreens() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('setup-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.add('hidden');
+        }
+
+        function goHome() {
+            hideAllScreens();
+            document.getElementById('welcome-screen').classList.remove('hidden');
+        }
+
+        function showSetupScreen() {
+            hideAllScreens();
+            document.getElementById('setup-screen').classList.remove('hidden');
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('project-name').value.trim();
+            projectName = nameInput || "مشروعك الجديد";
+            projectSector = document.getElementById('project-sector').value;
+
+            currentQuestionIndex = 0;
+            hideAllScreens();
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = questions[currentQuestionIndex];
+            const progress = Math.round((currentQuestionIndex / questions.length) * 100);
+            document.getElementById('question-counter').textContent = `السؤال ${currentQuestionIndex + 1} من ${questions.length}`;
+            document.getElementById('progress-percent').textContent = `${progress}%`;
+            document.getElementById('progress-fill').style.width = `${progress}%`;
+
+            document.getElementById('q-category').textContent = q.pillar;
+            document.getElementById('q-text').textContent = q.text;
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentQuestionIndex] === idx;
+                const card = document.createElement('div');
+                card.className = `option-card ${isSelected ? 'selected' : ''}`;
+                card.onclick = () => selectOption(idx);
+
+                card.innerHTML = `
+                    <div class="option-radio"></div>
+                    <div>${opt.text}</div>
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('prev-btn').style.visibility = currentQuestionIndex === 0 ? 'hidden' : 'visible';
+            document.getElementById('next-btn').textContent =
+                currentQuestionIndex === questions.length - 1 ? 'عرض النتيجة النهائية ✨' : 'التالي ←';
+        }
+
+        function selectOption(optionIndex) {
+            userAnswers[currentQuestionIndex] = optionIndex;
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            if (userAnswers[currentQuestionIndex] === null) {
+                alert("يرجى اختيار إجابة للمتابعة.");
+                return;
+            }
+
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                calculateAndShowResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function calculateAndShowResults() {
+            hideAllScreens();
+            document.getElementById('results-screen').classList.remove('hidden');
+
+            document.getElementById('res-project-name').textContent = projectName;
+            document.getElementById('res-sector-badge').textContent = projectSector;
+
+            let totalScore = 0;
+            const maxPossibleScore = questions.length * 3;
+            const pillarStats = {};
+            const strengths = [];
+            const weaknesses = [];
+            const recommendations = [];
+
+            questions.forEach((q, idx) => {
+                const selectedOpt = q.options[userAnswers[idx]];
+                totalScore += selectedOpt.score;
+
+                if (!pillarStats[q.pillar]) {
+                    pillarStats[q.pillar] = { earned: 0, max: 0 };
+                }
+                pillarStats[q.pillar].earned += selectedOpt.score;
+                pillarStats[q.pillar].max += 3;
+
+                if (selectedOpt.strength) strengths.push(selectedOpt.strength);
+                if (selectedOpt.weakness) weaknesses.push(selectedOpt.weakness);
+                if (selectedOpt.rec) {
+                    recommendations.push({ pillar: q.pillar, text: selectedOpt.rec });
+                }
+            });
+
+            const finalPercentage = Math.round((totalScore / maxPossibleScore) * 100);
+            animateScoreCircle(finalPercentage);
+
+            const verdictBox = document.getElementById('verdict-box');
+            const verdictTitle = document.getElementById('verdict-title');
+            const verdictDesc = document.getElementById('verdict-desc');
+            verdictBox.className = 'verdict-box';
+
+            if (finalPercentage >= 78) {
+                verdictBox.classList.add('verdict-high');
+                verdictTitle.textContent = "احتمالية نجاح عالية جداً! 🚀";
+                verdictDesc.textContent =
+                    "مشروعك يقف على أرض صلبة؛ لديك وضوح في الرؤية، فهم للسوق، وأساس مالي وتشغيلي قوي. ركز الآن على التنفيذ السريع والتوسع المدروس.";
+            } else if (finalPercentage >= 55) {
+                verdictBox.classList.add('verdict-medium');
+                verdictTitle.textContent = "فرصة واعدة، لكن تحتاج إلى تحسينات استراتيجية ⚖️";
+                verdictDesc.textContent =
+                    "فكرتك تمتلك مقومات النجاح، لكن وجود بعض الثغرات في التسويق أو السيولة أو التحقق من السوق قد يعيق نموك. عالج التوصيات أدناه قبل ضخ استثمارات كبيرة.";
+            } else {
+                verdictBox.classList.add('verdict-low');
+                verdictTitle.textContent = "مخاطرة مرتفعة في الوضع الحالي ⚠️";
+                verdictDesc.textContent =
+                    "الإطلاق بالمعطيات الحالية قد يعرضك لخسارة الوقت ورأس المال. لا يعني هذا أن الفكرة سيئة، بل تحتاج لإعادة هيكلة نموذج العمل واختبار السوق بتكلفة منخفضة أولاً.";
+            }
+
+            const pillarsContainer = document.getElementById('pillars-container');
+            pillarsContainer.innerHTML = '';
+            for (const [pillarName, data] of Object.entries(pillarStats)) {
+                const pct = Math.round((data.earned / data.max) * 100);
+                let color = '#10b981';
+                if (pct < 50) color = '#ef4444';
+                else if (pct < 75) color = '#f59e0b';
+
+                pillarsContainer.innerHTML += `
+                    <div class="pillar-item">
+                        <div class="pillar-info">
+                            <span>${pillarName}</span>
+                            <span style="color: ${color}">${pct}%</span>
+                        </div>
+                        <div class="pillar-bar">
+                            <div class="pillar-fill" style="width: ${pct}%; background-color: ${color};"></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const sList = document.getElementById('strengths-list');
+            sList.innerHTML = strengths.length
+                ? strengths.map(s => `<li>${s}</li>`).join('')
+                : '<li>حماسك ورغبتك في تقييم مشروعك بواقعية قبل المخاطرة هي أولى نقاط قوتك.</li>';
+
+            const wList = document.getElementById('weaknesses-list');
+            wList.innerHTML = weaknesses.length
+                ? weaknesses.map(w => `<li>${w}</li>`).join('')
+                : '<li>لا توجد ثغرات حرجة واضحة، استمر في مراقبة مؤشرات الأداء باستمرار.</li>';
+
+            const recContainer = document.getElementById('recommendations-container');
+            recContainer.innerHTML = recommendations.length
+                ? recommendations
+                      .map(
+                          r => `
+                    <div class="rec-item">
+                        <strong>📌 في محور (${r.pillar}):</strong>
+                        <span>${r.text}</span>
+                    </div>
+                `
+                      )
+                      .join('')
+                : `<div class="rec-item"><strong>🌟 نصيحة التوسع:</strong><span>بما أن أساسيات مشروعك قوية، ركز في المرحلة القادمة على أتمتة العمليات وبناء ولاء العملاء.</span></div>`;
+        }
+
+        function animateScoreCircle(targetPercent) {
+            const ring = document.getElementById('score-ring');
+            const numberEl = document.getElementById('final-score');
+            const circumference = 440;
+            const offset = circumference - (targetPercent / 100) * circumference;
+
+            if (targetPercent >= 78) ring.style.stroke = '#10b981';
+            else if (targetPercent >= 55) ring.style.stroke = '#f59e0b';
+            else ring.style.stroke = '#ef4444';
+
+            setTimeout(() => {
+                ring.style.strokeDashoffset = offset;
+            }, 100);
+
+            let current = 0;
+            const interval = setInterval(() => {
+                if (current >= targetPercent) {
+                    numberEl.textContent = targetPercent + '%';
+                    clearInterval(interval);
+                } else {
+                    current++;
+                    numberEl.textContent = current + '%';
+                }
+            }, 15);
+        }
+
+        function copySummary() {
+            const score = document.getElementById('final-score').textContent;
+            const verdict = document.getElementById('verdict-title').textContent;
+            const summaryText = `🧭 نتيجة تقييم مشروع (${projectName}) في قطاع (${projectSector}):\n- مؤشر النجاح: ${score}\n- التقييم العام: ${verdict}\nتم التقييم عبر أداة بُوصلة الأعمال.`;
+
+            navigator.clipboard.writeText(summaryText).then(() => {
+                alert("تم نسخ ملخص التقرير إلى الحافظة بنجاح!");
+            });
+        }
+
+        function restartQuiz() {
+            userAnswers = new Array(questions.length).fill(null);
+            currentQuestionIndex = 0;
+            showSetupScreen();
+        }
+    </script>
+</body>
+</html>
